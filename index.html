@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Analytics Tool</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">D</span>
+        <div>
+          <h1>DataLens</h1>
+          <p>Analytics Studio</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Dashboard navigation">
+        <a href="#upload" class="menu-link active">Upload</a>
+        <a href="#analytics" class="menu-link">Analytics</a>
+        <a href="#charts" class="menu-link">Charts</a>
+        <a href="#data" class="menu-link">Data Table</a>
+      </nav>
+
+      <div class="sample-card">
+        <span>Need data?</span>
+        <button id="loadSampleBtn" type="button">Load Sample CSV</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CSV Dashboard</p>
+          <h2>Data Analytics Tool</h2>
+        </div>
+        <div class="top-actions">
+          <label class="upload-button" for="csvFile">Upload CSV</label>
+          <input id="csvFile" type="file" accept=".csv,text/csv" />
+          <button id="exportBtn" type="button" class="secondary-button">Export Filtered Data</button>
+        </div>
+      </header>
+
+      <section id="upload" class="hero-panel">
+        <div>
+          <h3>Turn CSV files into instant insights</h3>
+          <p>Upload a spreadsheet-style CSV, search and filter rows, calculate numeric summaries, sort columns, visualize trends, and export the refined dataset.</p>
+        </div>
+        <div class="file-status" id="fileStatus">No file loaded</div>
+      </section>
+
+      <section class="stats-grid" id="analytics">
+        <article class="stat-card">
+          <span>Total Rows</span>
+          <strong id="rowCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Total</span>
+          <strong id="totalValue">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Average</span>
+          <strong id="averageValue">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Maximum</span>
+          <strong id="maxValue">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Minimum</span>
+          <strong id="minValue">0</strong>
+        </article>
+      </section>
+
+      <section class="toolbar">
+        <div class="control">
+          <label for="searchInput">Search data</label>
+          <input id="searchInput" type="search" placeholder="Search any cell..." />
+        </div>
+
+        <div class="control">
+          <label for="filterColumn">Filter rows</label>
+          <select id="filterColumn">
+            <option value="">Choose column</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="filterValue">Filter value</label>
+          <input id="filterValue" type="text" placeholder="Contains..." />
+        </div>
+
+        <div class="control">
+          <label for="sortColumn">Sort column</label>
+          <select id="sortColumn">
+            <option value="">Choose column</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="sortDirection">Direction</label>
+          <select id="sortDirection">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="numericColumn">Analytics column</label>
+          <select id="numericColumn">
+            <option value="">Numeric column</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="charts" class="chart-grid">
+        <article class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Visualization</p>
+              <h3>Bar Chart</h3>
+            </div>
+            <select id="labelColumnBar" aria-label="Bar chart label column"></select>
+          </div>
+          <canvas id="barChart"></canvas>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Distribution</p>
+              <h3>Pie Chart</h3>
+            </div>
+            <select id="labelColumnPie" aria-label="Pie chart label column"></select>
+          </div>
+          <canvas id="pieChart"></canvas>
+        </article>
+      </section>
+
+      <section id="data" class="table-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Dataset</p>
+            <h3>Uploaded Data</h3>
+          </div>
+          <span id="visibleCount">0 visible rows</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody">
+              <tr>
+                <td class="empty-state">Upload a CSV file or load the sample dataset to begin.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
